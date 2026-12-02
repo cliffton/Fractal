@@ -27,19 +27,23 @@ Built with Manpreet Kaur for RIT's CSCI-652 Distributed Systems (spring 2019).
 | Method | Path | Purpose |
 |---|---|---|
 | POST | `/nodes/register` | add a peer |
+| GET | `/nodes/all` | list known peers |
 | POST | `/transactions/new` | submit a vote |
+| GET | `/transactions/all` | list pending votes |
 | GET | `/mine` | mine a block of pending votes |
 | POST | `/block/new` | receive a block from a peer |
 | GET | `/chain` | the node's full chain |
 | GET | `/nodes/resolve` | adopt the longest valid chain among peers |
 | GET | `/nodes/forks` | number of blocks this node discarded |
+| GET | `/stop` | stop the node's simulation loop |
 
 ## Results
 
 The [project report](docs/report.pdf) measured how a plain longest-chain blockchain wastes work as
 block production speeds up. On four equal nodes, raising the block rate (by lowering the
-proof-of-work difficulty) made the number of discarded blocks grow roughly linearly, to over 1,100
-per node at about 12 blocks/s:
+proof-of-work difficulty for the benchmark runs; the committed code uses five leading zeros) took the
+number of discarded blocks from near zero to about 1,100–1,250 per node at about 12 blocks/s, across
+three block-rate settings:
 
 ![Discarded blocks vs blocks per second](docs/blocks-dropped.png)
 
